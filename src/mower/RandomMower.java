@@ -49,101 +49,55 @@ public class RandomMower extends Mower {
                     if (alreadyCut >= totalGrass)
                         return;
                     if (lawn[i][i2] == "C") {
-                        if (diagonal == true) {
-                            x = rand.nextInt(8);
-                            if (lawn[i][i2 + 1] == "w") {
-                                right();
-                            } else if (lawn[i][i2 - 1] == "w") {
-                                left();
-                            } else if (lawn[i - 1][i2] == "w") {
-                                up();
-                            } else if (lawn[i + 1][i2] == "w") {
-                                down();
-                            } else if (lawn[i - 1][i2 + 1] == "w") {
-                                rightUp();
-                            } else if (lawn[i + 1][i2 + 1] == "w") {
-                                rightDown();
-                            } else if (lawn[i + 1][i2 - 1] == "w") {
-                                leftDown();
-                            } else if (lawn[i - 1][i2 - 1] == "w") {
-                                leftUp();
-                            } else if (x == 0) {
-                                right();
-                                right();
-                                right();
-                            } else if (x == 1) {
-                                left();
-                                left();
-                                left();
-                            } else if (x == 2) {
-                                up();
-                                up();
-                                up();
-                            } else if (x == 3) {
-                                down();
-                                down();
-                                down();
-                            } else if (x == 4) {
-                                rightUp();
-                                rightUp();
-                                rightUp();
-                            } else if (x == 5) {
-                                rightDown();
-                                rightDown();
-                                rightDown();
-                            } else if (x == 6) {
-                                leftUp();
-                                leftUp();
-                                leftUp();
-                            } else if (x == 7) {
-                                leftDown();
-                                leftDown();
-                                leftDown();
-                            }
-                        }
-                        if (diagonal == false) {
-                            x = rand.nextInt(4);
-                            if (lawn[i][i2 + 1] == "w") {
-                                right();
-                            } else if (lawn[i][i2 - 1] == "w") {
-                                left();
-                            } else if (lawn[i - 1][i2] == "w") {
-                                up();
-                            } else if (lawn[i + 1][i2] == "w") {
-                                down();
-                            } else if ((lawn[i - 1][i2 + 1] == "w") && (up())) {
-                                right();
-                            } else if ((lawn[i - 1][i2 + 1] == "w") && (right())) {
-                                up();
-                            } else if ((lawn[i + 1][i2 + 1] == "w") && (down())) {
-                                right();
-                            } else if ((lawn[i + 1][i2 + 1] == "w") && (right())) {
-                                down();
-                            } else if ((lawn[i + 1][i2 - 1] == "w") && (down())) {
-                                left();
-                            } else if ((lawn[i + 1][i2 - 1] == "w") && (left())) {
-                                down();
-                            } else if ((lawn[i - 1][i2 - 1] == "w") && (up())) {
-                                left();
-                            } else if ((lawn[i - 1][i2 - 1] == "w") && (left())) {
-                                up();
-                            } else if (x == 0) {
-                                right();
-                                right();
-                                right();
-                            } else if (x == 1) {
-                                left();
-                                left();
-                                left();
-                            } else if (x == 2) {
-                                up();
-                                up();
-                                up();
-                            } else if (x == 3) {
-                                down();
-                                down();
-                                down();
-                            }
+                        x = rand.nextInt(8);
+                        if (lawn[i][i2 + 1] == "w") {
+                            right();
+                        } else if (lawn[i][i2 - 1] == "w") {
+                            left();
+                        } else if (lawn[i - 1][i2] == "w") {
+                            up();
+                        } else if (lawn[i + 1][i2] == "w") {
+                            down();
+                        } else if (lawn[i - 1][i2 + 1] == "w") {
+                            rightUp();
+                        } else if (lawn[i + 1][i2 + 1] == "w") {
+                            rightDown();
+                        } else if (lawn[i + 1][i2 - 1] == "w") {
+                            leftDown();
+                        } else if (lawn[i - 1][i2 - 1] == "w") {
+                            leftUp();
+                        } else if (x == 0) {
+                            right();
+                            right();
+                            right();
+                        } else if (x == 1) {
+                            left();
+                            left();
+                            left();
+                        } else if (x == 2) {
+                            up();
+                            up();
+                            up();
+                        } else if (x == 3) {
+                            down();
+                            down();
+                            down();
+                        } else if (x == 4) {
+                            rightUp();
+                            rightUp();
+                            rightUp();
+                        } else if (x == 5) {
+                            rightDown();
+                            rightDown();
+                            rightDown();
+                        } else if (x == 6) {
+                            leftUp();
+                            leftUp();
+                            leftUp();
+                        } else if (x == 7) {
+                            leftDown();
+                            leftDown();
+                            leftDown();
                         }
                     }
                 }
