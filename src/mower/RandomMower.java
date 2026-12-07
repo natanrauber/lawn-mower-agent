@@ -27,7 +27,7 @@ public class RandomMower extends Mower {
 
         for (int i = 0; i < size; i++) {
             for (int i2 = 0; i2 < size; i2++) {
-                if (lawn[i][i2] == "w") {
+                if ("w".equals(lawn[i][i2])) {
                     lawn[i][i2] = "C";
                     alreadyCut++;
                     print();
@@ -48,24 +48,24 @@ public class RandomMower extends Mower {
                 for (int i2 = 1; i2 < size - 1; i2++) {
                     if (alreadyCut >= totalGrass)
                         return;
-                    if (lawn[i][i2] == "C") {
+                    if ("C".equals(lawn[i][i2])) {
                         if (diagonal == true) {
                             x = rand.nextInt(8);
-                            if (lawn[i][i2 + 1] == "w") {
+                            if ("w".equals(lawn[i][i2 + 1])) {
                                 right();
-                            } else if (lawn[i][i2 - 1] == "w") {
+                            } else if ("w".equals(lawn[i][i2 - 1])) {
                                 left();
-                            } else if (lawn[i - 1][i2] == "w") {
+                            } else if ("w".equals(lawn[i - 1][i2])) {
                                 up();
-                            } else if (lawn[i + 1][i2] == "w") {
+                            } else if ("w".equals(lawn[i + 1][i2])) {
                                 down();
-                            } else if (lawn[i - 1][i2 + 1] == "w") {
+                            } else if ("w".equals(lawn[i - 1][i2 + 1])) {
                                 rightUp();
-                            } else if (lawn[i + 1][i2 + 1] == "w") {
+                            } else if ("w".equals(lawn[i + 1][i2 + 1])) {
                                 rightDown();
-                            } else if (lawn[i + 1][i2 - 1] == "w") {
+                            } else if ("w".equals(lawn[i + 1][i2 - 1])) {
                                 leftDown();
-                            } else if (lawn[i - 1][i2 - 1] == "w") {
+                            } else if ("w".equals(lawn[i - 1][i2 - 1])) {
                                 leftUp();
                             } else if (x == 0) {
                                 right();
@@ -103,29 +103,29 @@ public class RandomMower extends Mower {
                         }
                         if (diagonal == false) {
                             x = rand.nextInt(4);
-                            if (lawn[i][i2 + 1] == "w") {
+                            if ("w".equals(lawn[i][i2 + 1])) {
                                 right();
-                            } else if (lawn[i][i2 - 1] == "w") {
+                            } else if ("w".equals(lawn[i][i2 - 1])) {
                                 left();
-                            } else if (lawn[i - 1][i2] == "w") {
+                            } else if ("w".equals(lawn[i - 1][i2])) {
                                 up();
-                            } else if (lawn[i + 1][i2] == "w") {
+                            } else if ("w".equals(lawn[i + 1][i2])) {
                                 down();
-                            } else if ((lawn[i - 1][i2 + 1] == "w") && (up())) {
+                            } else if (("w".equals(lawn[i - 1][i2 + 1])) && (up())) {
                                 right();
-                            } else if ((lawn[i - 1][i2 + 1] == "w") && (right())) {
+                            } else if (("w".equals(lawn[i - 1][i2 + 1])) && (right())) {
                                 up();
-                            } else if ((lawn[i + 1][i2 + 1] == "w") && (down())) {
+                            } else if (("w".equals(lawn[i + 1][i2 + 1])) && (down())) {
                                 right();
-                            } else if ((lawn[i + 1][i2 + 1] == "w") && (right())) {
+                            } else if (("w".equals(lawn[i + 1][i2 + 1])) && (right())) {
                                 down();
-                            } else if ((lawn[i + 1][i2 - 1] == "w") && (down())) {
+                            } else if (("w".equals(lawn[i + 1][i2 - 1])) && (down())) {
                                 left();
-                            } else if ((lawn[i + 1][i2 - 1] == "w") && (left())) {
+                            } else if (("w".equals(lawn[i + 1][i2 - 1])) && (left())) {
                                 down();
-                            } else if ((lawn[i - 1][i2 - 1] == "w") && (up())) {
+                            } else if (("w".equals(lawn[i - 1][i2 - 1])) && (up())) {
                                 left();
-                            } else if ((lawn[i - 1][i2 - 1] == "w") && (left())) {
+                            } else if (("w".equals(lawn[i - 1][i2 - 1])) && (left())) {
                                 up();
                             } else if (x == 0) {
                                 right();
