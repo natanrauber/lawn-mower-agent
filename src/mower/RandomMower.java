@@ -42,8 +42,14 @@ public class RandomMower extends Mower {
 
         int x;
         Random rand = new Random();
+        // Give up after this many full passes without cutting any grass:
+        // if the remaining grass is unreachable the random walk can never
+        // make progress, so stop instead of looping forever.
+        int stuckPasses = 0;
+        final int maxStuckPasses = 1000;
 
         do {
+            int cutBeforePass = alreadyCut;
             for (int i = 1; i < size - 1; i++) {
                 for (int i2 = 1; i2 < size - 1; i2++) {
                     if (alreadyCut >= totalGrass)
@@ -147,6 +153,15 @@ public class RandomMower extends Mower {
                         }
                     }
                 }
+            }
+            if (alreadyCut == cutBeforePass) {
+                stuckPasses++;
+            } else {
+                stuckPasses = 0;
+            }
+            if (stuckPasses >= maxStuckPasses) {
+                System.out.printf("Remaining grass is unreachable; stopping.\n");
+                return;
             }
         } while (alreadyCut < totalGrass);
     }
