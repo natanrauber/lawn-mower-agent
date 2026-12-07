@@ -221,6 +221,13 @@ public class Mower {
     }
 
     public static void clear() throws IOException, InterruptedException {
-        new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        String os = System.getProperty("os.name", "").toLowerCase();
+        if (os.contains("win")) {
+            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        } else {
+            // ANSI escape codes clear the screen on Linux/macOS terminals.
+            System.out.print("\033[H\033[2J");
+            System.out.flush();
+        }
     }
 }
