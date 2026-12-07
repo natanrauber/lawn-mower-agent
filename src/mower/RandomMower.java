@@ -11,10 +11,10 @@ public class RandomMower extends Mower {
         float c = (b / ((a - 2) * (a - 2)));
 
         if (c > 0.30) {
-            System.out.printf("Too many ants\n");
-            System.out.printf("Maximum: 30,0 %%\n");
-            System.out.printf("Currently: %.1f %%\n", (c * 100));
-            System.exit(0);
+            System.err.printf("Error: too many ants\n");
+            System.err.printf("Maximum: 30,0 %%\n");
+            System.err.printf("Currently: %.1f %%\n", (c * 100));
+            System.exit(1);
         } else {
             this.size = size;
             totalGrass = (((size - 2) * (size - 2)) - ant);
