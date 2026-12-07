@@ -43,7 +43,7 @@ public class Mower {
             b = rand.nextInt(size);
 
             if ((a > 0) && (a < size - 1) && (b > 0) && (b < size - 1)) {
-                if (lawn[a][b] != "@") {
+                if (!"@".equals(lawn[a][b])) {
                     lawn[a][b] = "@";
                     i++;
                 }
@@ -52,8 +52,8 @@ public class Mower {
 
         for (i = 1; i < size - 1; i++) {
             for (int i2 = 1; i2 < size - 1; i2++) {
-                if ((lawn[i][i2] == "w") && (lawn[i][i2 + 1] != "w") && (lawn[i][i2 - 1] != "w")
-                        && (lawn[i + 1][i2] != "w") && (lawn[i - 1][i2] != "w")) {
+                if (("w".equals(lawn[i][i2])) && (!"w".equals(lawn[i][i2 + 1])) && (!"w".equals(lawn[i][i2 - 1]))
+                        && (!"w".equals(lawn[i + 1][i2])) && (!"w".equals(lawn[i - 1][i2]))) {
                     newLawn(size, ant);
                 }
             }
@@ -63,9 +63,9 @@ public class Mower {
     public boolean right() throws IOException, InterruptedException {
         for (int i = 0; i < size; i++) {
             for (int i2 = 0; i2 < size; i2++) {
-                if (lawn[i][i2] == "C") {
-                    if ((lawn[i][i2 + 1] == "w") || (lawn[i][i2 + 1] == ".")) {
-                        if (lawn[i][i2 + 1] == "w")
+                if ("C".equals(lawn[i][i2])) {
+                    if (("w".equals(lawn[i][i2 + 1])) || (".".equals(lawn[i][i2 + 1]))) {
+                        if ("w".equals(lawn[i][i2 + 1]))
                             alreadyCut++;
                         lawn[i][i2 + 1] = "C";
                         lawn[i][i2] = ".";
@@ -83,9 +83,9 @@ public class Mower {
     public boolean left() throws IOException, InterruptedException {
         for (int i = 0; i < size; i++) {
             for (int i2 = 0; i2 < size; i2++) {
-                if (lawn[i][i2] == "C") {
-                    if ((lawn[i][i2 - 1] == "w") || (lawn[i][i2 - 1] == ".")) {
-                        if (lawn[i][i2 - 1] == "w")
+                if ("C".equals(lawn[i][i2])) {
+                    if (("w".equals(lawn[i][i2 - 1])) || (".".equals(lawn[i][i2 - 1]))) {
+                        if ("w".equals(lawn[i][i2 - 1]))
                             alreadyCut++;
                         lawn[i][i2 - 1] = "C";
                         lawn[i][i2] = ".";
@@ -103,9 +103,9 @@ public class Mower {
     public boolean up() throws IOException, InterruptedException {
         for (int i = 0; i < size; i++) {
             for (int i2 = 0; i2 < size; i2++) {
-                if (lawn[i][i2] == "C") {
-                    if ((lawn[i - 1][i2] == "w") || (lawn[i - 1][i2] == ".")) {
-                        if (lawn[i - 1][i2] == "w")
+                if ("C".equals(lawn[i][i2])) {
+                    if (("w".equals(lawn[i - 1][i2])) || (".".equals(lawn[i - 1][i2]))) {
+                        if ("w".equals(lawn[i - 1][i2]))
                             alreadyCut++;
                         lawn[i - 1][i2] = "C";
                         lawn[i][i2] = ".";
@@ -123,9 +123,9 @@ public class Mower {
     public boolean down() throws IOException, InterruptedException {
         for (int i = 0; i < size; i++) {
             for (int i2 = 0; i2 < size; i2++) {
-                if (lawn[i][i2] == "C") {
-                    if ((lawn[i + 1][i2] == "w") || (lawn[i + 1][i2] == ".")) {
-                        if (lawn[i + 1][i2] == "w")
+                if ("C".equals(lawn[i][i2])) {
+                    if (("w".equals(lawn[i + 1][i2])) || (".".equals(lawn[i + 1][i2]))) {
+                        if ("w".equals(lawn[i + 1][i2]))
                             alreadyCut++;
                         lawn[i + 1][i2] = "C";
                         lawn[i][i2] = ".";
@@ -143,9 +143,9 @@ public class Mower {
     public boolean rightUp() throws IOException, InterruptedException {
         for (int i = 0; i < size; i++) {
             for (int i2 = 0; i2 < size; i2++) {
-                if (lawn[i][i2] == "C") {
-                    if ((lawn[i - 1][i2 + 1] == "w") || (lawn[i - 1][i2 + 1] == ".")) {
-                        if (lawn[i - 1][i2 + 1] == "w")
+                if ("C".equals(lawn[i][i2])) {
+                    if (("w".equals(lawn[i - 1][i2 + 1])) || (".".equals(lawn[i - 1][i2 + 1]))) {
+                        if ("w".equals(lawn[i - 1][i2 + 1]))
                             alreadyCut++;
                         lawn[i - 1][i2 + 1] = "C";
                         lawn[i][i2] = ".";
@@ -163,9 +163,9 @@ public class Mower {
     public boolean rightDown() throws IOException, InterruptedException {
         for (int i = 0; i < size; i++) {
             for (int i2 = 0; i2 < size; i2++) {
-                if (lawn[i][i2] == "C") {
-                    if ((lawn[i + 1][i2 + 1] == "w") || (lawn[i + 1][i2 + 1] == ".")) {
-                        if (lawn[i + 1][i2 + 1] == "w")
+                if ("C".equals(lawn[i][i2])) {
+                    if (("w".equals(lawn[i + 1][i2 + 1])) || (".".equals(lawn[i + 1][i2 + 1]))) {
+                        if ("w".equals(lawn[i + 1][i2 + 1]))
                             alreadyCut++;
                         lawn[i + 1][i2 + 1] = "C";
                         lawn[i][i2] = ".";
@@ -183,9 +183,9 @@ public class Mower {
     public boolean leftUp() throws IOException, InterruptedException {
         for (int i = 0; i < size; i++) {
             for (int i2 = 0; i2 < size; i2++) {
-                if (lawn[i][i2] == "C") {
-                    if ((lawn[i - 1][i2 - 1] == "w") || (lawn[i - 1][i2 - 1] == ".")) {
-                        if (lawn[i - 1][i2 - 1] == "w")
+                if ("C".equals(lawn[i][i2])) {
+                    if (("w".equals(lawn[i - 1][i2 - 1])) || (".".equals(lawn[i - 1][i2 - 1]))) {
+                        if ("w".equals(lawn[i - 1][i2 - 1]))
                             alreadyCut++;
                         lawn[i - 1][i2 - 1] = "C";
                         lawn[i][i2] = ".";
@@ -203,9 +203,9 @@ public class Mower {
     public boolean leftDown() throws IOException, InterruptedException {
         for (int i = 0; i < size; i++) {
             for (int i2 = 0; i2 < size; i2++) {
-                if (lawn[i][i2] == "C") {
-                    if ((lawn[i + 1][i2 - 1] == "w") || (lawn[i + 1][i2 - 1] == ".")) {
-                        if (lawn[i + 1][i2 - 1] == "w")
+                if ("C".equals(lawn[i][i2])) {
+                    if (("w".equals(lawn[i + 1][i2 - 1])) || (".".equals(lawn[i + 1][i2 - 1]))) {
+                        if ("w".equals(lawn[i + 1][i2 - 1]))
                             alreadyCut++;
                         lawn[i + 1][i2 - 1] = "C";
                         lawn[i][i2] = ".";
