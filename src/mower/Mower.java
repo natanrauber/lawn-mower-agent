@@ -5,10 +5,8 @@ import java.io.IOException;
 
 public class Mower {
 
-    boolean diagonal = true;
     protected String lawn[][];
     protected int size, totalGrass, alreadyCut = 0;
-    protected String direcao = "right";
 
     public void print() throws IOException, InterruptedException {
         clear();
